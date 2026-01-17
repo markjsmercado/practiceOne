@@ -69,3 +69,22 @@ test('landing page - selenium C#', async({page}) => {
     await seleniumCplus.click()
     expect(page.getByText('Complete Selenium WebDriver Bootcamp: Go from zero to hero')).toBeTruthy
 })
+
+test('with dropdown input', async({page}) => {
+    await page.goto('https://ultimateqa.com/fake-landing-page')
+    await page.getByText('Free Strategy Session').first().click()
+    expect(page.getByText('Push Higher Quality Software To Market Faster!'))
+
+    await page.getByText('Limited spaces. See if you qualify').scrollIntoViewIfNeeded()
+    await page.locator('[name="0-1/firstname"]').pressSequentially('Mamer QT')
+    await page.locator('[name="0-1/email"]').pressSequentially('MamerQT@email.com')
+    await page.locator('[name="0-1/role"]').pressSequentially('Tester')
+    await page.locator('[name="0-2/name"]').pressSequentially('QT Generic Company')
+    await page.getByRole('combobox').click()
+    await page.getByText('Test automation optimization').click()
+    await page.locator('[name="0-1/message"]').pressSequentially('Lorem Ipsum')
+    
+    await page.getByRole('button', {name: "Submit"}).click()
+
+    expect(page.getByText('Failed to validate Captcha. Please try again.')).toBeTruthy()
+})
